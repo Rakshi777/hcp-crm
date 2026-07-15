@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   updateField,
@@ -7,6 +8,7 @@ import {
 } from "../redux/interactionSlice";
 
 export default function InteractionForm() {
+  const [showSuccess, setShowSuccess] = useState(false);
   const dispatch = useDispatch();
   const { form, materialsShared, samplesDistributed, aiSuggestedFollowUps } =
     useSelector((s) => s.interaction);
@@ -23,7 +25,10 @@ export default function InteractionForm() {
         sentiment: form.sentiment,
         outcomes: form.outcomes,
       })
-    );
+    ).then(() => {
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 3000);
+    });
   };
 
   return (
@@ -162,6 +167,11 @@ export default function InteractionForm() {
         <button className="btn log" onClick={handleLog}>
           Log Interaction
         </button>
+        {showSuccess && (
+          <span style={{ color: "green", marginLeft: "10px", fontWeight: "bold" }}>
+            ✓ Logged successfully
+          </span>
+        )}
       </div>
     </div>
   );
